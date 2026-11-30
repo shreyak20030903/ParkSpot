@@ -10,6 +10,7 @@ import com.Shreya.parkspot.Repository.SlotRepository;
 import com.Shreya.parkspot.Repository.VehicleTypeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -21,6 +22,7 @@ import java.util.List;
  * and the coordinates are approximate. Safe to run on every start: a building
  * that already exists (matched by name) is skipped.
  */
+@Profile("!test")
 @Component
 public class DataSeeder implements CommandLineRunner {
 
