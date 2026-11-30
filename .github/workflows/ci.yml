@@ -9,6 +9,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    
+    defaults:
+      run:
+        working-directory: ParkSpot
+
     services:
       redis:
         image: redis:7
@@ -28,5 +33,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: ParkSpot/pom.xml
 
       - run: mvn -B test
